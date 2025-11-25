@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张隽华 - 资深运营主管简历</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #22d3ee;
+            --accent-blue: #3b82f6;
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* 动态蓝色波浪背景 */
+        .background-waves {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1e293b, #0f172a);
+            overflow: hidden;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(34, 211, 238, 0.1), rgba(59, 130, 246, 0.1));
+            animation: flow 15s infinite linear;
+            transform-origin: 50% 50%;
+            border-radius: 40%;
+            filter: blur(60px);
+        }
+
+        .wave:nth-child(2) {
+            bottom: -20%;
+            animation: flow 20s infinite linear reverse;
+            background: linear-gradient(45deg, rgba(59, 130, 246, 0.15), rgba(124, 58, 237, 0.1));
+            filter: blur(80px);
+        }
+
+        @keyframes flow {
+            0% { transform: rotate(0deg) translate(0, 0); }
+            50% { transform: rotate(180deg) translate(-20px, 20px); }
+            100% { transform: rotate(360deg) translate(0, 0); }
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        /* Hero 区域 */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80vh;
+            padding: 0 20px;
+        }
+
+        .hero-text {
+            flex: 1;
+            z-index: 10;
+        }
+
+        .hero-name {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .hero-title {
+            font-size: 1.8rem;
+            color: var(--accent-cyan);
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        /* 打字机特效区域 */
+        .typewriter-container {
+            font-size: 2rem;
+            font-weight: 700;
+            min-height: 3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background-color: var(--accent-cyan);
+            margin-left: 5px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* 头像区域 */
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .avatar-frame {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%; /* 圆形头像 */
+            padding: 8px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            position: relative;
+            box-shadow: 0 0 50px rgba(34, 211, 238, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--bg-color);
+            background-color: #ddd; /* 占位色 */
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* 内容卡片 */
+        .content-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(34, 211, 238, 0.3);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 24px;
+            background: var(--accent-cyan);
+            border-radius: 2px;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .info-item strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: rgba(34, 211, 238, 0.1);
+            color: var(--accent-cyan);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(34, 211, 238, 0.2);
+        }
+
+        .section-header {
+            width: 100%;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            text-align: center;
+            position: relative;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 40px;
+                padding-top: 100px;
+            }
+            
+            .typewriter-container {
+                justify-content: center;
+                font-size: 1.5rem;
+            }
+
+            .avatar-frame {
+                width: 250px;
+                height: 250px;
+            }
+
+            .hero-name {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <div class="container">
+        <div class="hero">
+            <div class="hero-text">
+                <h1 class="hero-name">张隽华</h1>
+                <div class="hero-title">资深运营主管 / 4年教培实战经验</div>
+                
+                <div class="typewriter-container">
+                    <span id="typewriter" class="gradient-text"></span>
+                    <span class="cursor">|</span>
+                </div>
+
+                <div style="margin-top: 30px; color: var(--text-secondary);">
+                    <p>📍 上海 | 📞 17317385563</p>
+                    <p>📧 982387112@qq.com</p>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="avatar-frame">
+                    <img src="IMG_8637.jpg" alt="张隽华照片" class="avatar-img">
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-header">核心优势</h2>
+        <div class="content-section">
+            <div class="glass-card">
+                <div class="card-title">全链路运营</div>
+                <p class="info-item">
+                    精通从流量获客、销售承接至学员转化的全链路闭环管理。曾主导 30+ 招生引流项目，项目平均目标完成率超 115%。
+                </p>
+            </div>
+            <div class="glass-card">
+                <div class="card-title">数据策略</div>
+                <p class="info-item">
+                    擅长通过数据拆解优化流量分配，具备极强的资源整合能力与跨部门协作（教研/销售/市场）能力。
+                </p>
+            </div>
+            <div class="glass-card">
+                <div class="card-title">复合背景</div>
+                <p class="info-item">
+                    4年教培行业经验，兼具一线教学与运营管理双重背景。快速吃透行业政策，以内容驱动增长。
+                </p>
+            </div>
+        </div>
+
+        <h2 class="section-header">工作与实战</h2>
+        <div class="content-section">
+            <div class="glass-card" style="grid-column: span 2;">
+                <div class="card-title">工作经历</div>
+                <div class="info-item">
+                    <strong>上海昂立教育培训有限公司 | 项目运营主管</strong>
+                    <span style="font-size: 0.9em; color: var(--accent-cyan);">2021.04 - 至今</span>
+                    <p style="margin-top: 10px;">
+                        负责初中英语组项目运营，统筹“流量-销售-转化”链路。通过建立SOP及风控机制，实现项目交付率100%，转化效率提升显著。
+                    </p>
+                </div>
+                <div class="tag-container">
+                    <span class="tag">团队管理</span>
+                    <span class="tag">SOP搭建</span>
+                    <span class="tag">风险控制</span>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-title">技能栈</div>
+                <div class="tag-container">
+                    <span class="tag">Python</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">Tableau/PowerBI</span>
+                    <span class="tag">Excel (透视表)</span>
+                    <span class="tag">私域运营</span>
+                    <span class="tag">抖音/小红书</span>
+                    <span class="tag">视频剪辑</span>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-title">标杆项目：中考冲刺战役</div>
+                <p class="info-item">
+                    针对上海中考节点，联动技术开发“模考排名器”工具，设计阶梯转化产品。
+                </p>
+                <p class="info-item">
+                    <strong>成果：</strong> 获客 4000+，完成率 130%，同比增长 400%。
+                </p>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-title">标杆项目：外刊专项课（0-1）</div>
+                <p class="info-item">
+                    通过AB Test验证卖点，将旧产品线重塑为“外刊阅读”爆款课，解决退费难题。
+                </p>
+                <p class="info-item">
+                    <strong>成果：</strong> 转化指标完成率 105%，成功开辟新流量入口。
+                </p>
+            </div>
+        </div>
+
+        <div style="text-align: center; color: var(--text-secondary); margin-top: 40px;">
+            &copy; 2025 张隽华 Resume. Designed with AI.
+        </div>
+    </div>
+
+    <script>
+        // 打字机特效逻辑
+        const textElement = document.getElementById('typewriter');
+        const phrases = ["懂用户，懂产品，懂运营"]; // 这里可以添加更多轮播语
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typeSpeed = 150;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                // 删除逻辑
+                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typeSpeed = 80; // 删除速度快一点
+            } else {
+                // 输入逻辑
+                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typeSpeed = 150; // 输入速度
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                // 打完了，暂停一下
+                isDeleting = true;
+                typeSpeed = 3000; // 停留3秒
+            } else if (isDeleting && charIndex === 0) {
+                // 删完了，重新开始（如果有多句话，这里切换 phraseIndex）
+                isDeleting = false;
+                typeSpeed = 500;
+                // phraseIndex = (phraseIndex + 1) % phrases.length; // 如果有多句话启用这行
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        // 启动打字机
+        document.addEventListener('DOMContentLoaded', type);
+    </script>
+</body>
+</html>
